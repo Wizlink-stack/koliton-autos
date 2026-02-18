@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View the car gallery showcasing high-end vehicles at KOLITON AUTOS Ltd.">
+    <link rel="icon" href="images/logo.png">
+    <title>Gallery - KOLITON AUTOS Ltd.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="bg-animation header-bg">
+            <video autoplay muted loop playsinline class="bg-video" aria-hidden="true"></video>
+            <img src="images/visual showcase.jpg" alt="Background fallback" class="bg-fallback">
+        </div>
+        <div class="logo">
+            <div class="logo-wheel">
+                <img src="images/logo.png" alt="KOLITON AUTOS Ltd logo" class="logo-img">
+            </div>
+            <span class="site-title">KOLITON AUTOS Ltd.</span>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" role="navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="media.html">Visuals</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div id="user-area" class="user-area"></div>
+        <div class="theme-switch">
+            <label class="switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </header>
+    <main>
+        <section class="gallery">
+            <h2>Car Gallery</h2>
+            <p>Browse through the full collection of vehicle images.</p>
+            <div id="galleryGrid" class="gallery-grid"></div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; 2026 KOLITON AUTOS Ltd. All rights reserved.</p>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Member login for KOLITON AUTOS Ltd. inventory access.">
+    <link rel="icon" href="images/logo.png">
+    <title>Login - KOLITON AUTOS Ltd.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* simple form styles */
+        .login-container {
+            max-width: 360px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        .login-container h2 { text-align: center; margin-bottom: 1.5rem; }
+        .login-container label { display: block; margin: .5rem 0 .2rem; }
+        .login-container input[type="text"],
+        .login-container input[type="password"] {
+            width: 100%;
+            padding: .6rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .login-container button {
+            margin-top: 1rem;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="bg-animation header-bg">
+            <video autoplay muted loop playsinline class="bg-video" aria-hidden="true"></video>
+            <img src="images/visual showcase.jpg" alt="Background fallback" class="bg-fallback">
+        </div>
+        <div class="logo">
+            <div class="logo-wheel">
+                <img src="images/logo.png" alt="KOLITON AUTOS Ltd logo" class="logo-img">
+            </div>
+            <span class="site-title">KOLITON AUTOS Ltd.</span>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="main-nav" role="navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="media.html">Visuals</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div id="user-area" class="user-area"></div>
+        <div class="theme-switch">
+            <label class="switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </header>
+    <main>
+        <div class="login-container">
+            <h2>Member Login</h2>
+            <form id="loginForm">
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+            <p id="loginError" style="color:red;display:none;">Invalid credentials.</p>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <p>&copy; 2026 KOLITON AUTOS Ltd. All rights reserved.</p>
+    </footer>
+    <script src="js/main.js"></script>
+    <script>
+        // if already logged in go back home
+        if (sessionStorage.getItem('kolitonUser')) {
+            window.location.href = 'index.html';
+        }
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+            // simple hardcoded check - in real site would call backend
+            if (user === 'admin' && pass === 'password') {
+                login(user);
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
