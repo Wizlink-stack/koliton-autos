@@ -122,9 +122,8 @@ function populateGallery() {
 function populateMedia() {
     const animationGrid = document.getElementById('animationGrid');
     if (!animationGrid) return;
-    // more robust slideshow: include available mp4s and several images
+    
     const mp4Files = [
-        // don't include the background clip here
         "visual showcase (3).mp4",
         "visual showcase (4).mp4",
         "visual showcase (5).mp4",
@@ -136,9 +135,6 @@ function populateMedia() {
         "WhatsApp Image 2026-02-16 at 6.44.06 AM (1).jpeg"
     ];
 
-    // background clip is chosen at runtime (see setBackgroundVideo)
-
-    // create a staged slideshow (crossfade + Ken Burns)
     animationGrid.innerHTML = '';
     const showcase = document.createElement('div');
     showcase.className = 'showcase';
@@ -182,16 +178,28 @@ function populateMedia() {
 
     if (slides.length === 0) return;
 
-    // slideshow behaviour
+    // Advanced slideshow with perfect sync
     let current = 0;
+    const TRANSITION_TIME = 1400; // matches CSS transition time
+    const DISPLAY_DURATION = 7600; // display each slide for this long
+    const TOTAL_CYCLE = TRANSITION_TIME + DISPLAY_DURATION;
+    
     function showSlide(idx) {
         slides.forEach((s, i) => {
             const mediaVid = s.querySelector('video');
+            const mediaImg = s.querySelector('img');
+            
             if (i === idx) {
                 s.classList.add('active');
                 if (mediaVid) {
                     mediaVid.currentTime = 0;
                     mediaVid.play().catch(()=>{});
+                }
+                if (mediaImg) {
+                    mediaImg.style.animation = 'none';
+                    setTimeout(() => {
+                        mediaImg.style.animation = '';
+                    }, 10);
                 }
             } else {
                 s.classList.remove('active');
@@ -203,12 +211,12 @@ function populateMedia() {
     }
 
     showSlide(0);
-    // slide duration in ms — tuned for cinematic/adventurous feel
-    const DURATION = 6500;
+    
+    // Synchronized interval for perfect transitions
     setInterval(() => {
         current = (current + 1) % slides.length;
         showSlide(current);
-    }, DURATION);
+    }, TOTAL_CYCLE);
 }
 
 // theme toggle code moved here as utility
