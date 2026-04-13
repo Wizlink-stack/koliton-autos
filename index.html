@@ -1,69 +1,109 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="KOLITON AUTOS Ltd. luxury vehicle dealership showcasing exotic pre-owned cars.">
-    <link rel="icon" href="images/logo.png">
-    <title>KOLITON AUTOS Ltd.</title>
-    <!-- stylish font from Google -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KOLITON AUTOS Ltd. - Premium luxury vehicle brokerage and curated inventory.">
+  <link rel="icon" href="images/logo.png">
+  <title>KOLITON AUTOS Ltd.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="site-header">
-            <!-- header background animation (header-only) -->
-            <div class="bg-animation header-bg">
-                <video autoplay muted loop playsinline class="bg-video" aria-hidden="true"></video>
-                <img src="images/visual showcase.jpg" alt="Background fallback" class="bg-fallback">
-            </div>
-            <!-- logo image and name -->
-            <div class="logo">
-                <div class="logo-wheel">
-                    <img src="images/logo.png" alt="KOLITON AUTOS Ltd logo" class="logo-img">
-                </div>
-                <span class="site-title">KOLITON AUTOS Ltd.</span>
-            </div>
-        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-        <nav class="main-nav" role="navigation">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="inventory.html">Inventory</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="media.html">Visuals</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-        <div id="user-area" class="user-area"></div>
-        <div class="theme-switch">
-            <label class="switch">
-                <input type="checkbox" id="themeToggle">
-                <span class="slider"></span>
-            </label>
+  <header class="site-header">
+    <div class="bg-animation header-bg" aria-hidden="true">
+      <video autoplay muted loop playsinline class="bg-video">
+        <source src="images/background clip.mp4" type="video/mp4">
+      </video>
+      <img src="images/visual showcase.jpg" alt="Luxury car background" class="bg-fallback">
+    </div>
+    <a href="index.html" class="logo" aria-label="KOLITON AUTOS home">
+      <img src="images/logo.png" alt="KOLITON AUTOS Ltd logo" class="logo-img">
+      <span class="site-title">KOLITON AUTOS Ltd.</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" role="navigation" aria-label="Primary navigation">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="inventory.html">Inventory</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="media.html">Visuals</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div id="user-area" class="user-area"></div>
+    <div class="theme-switch" title="Toggle dark mode">
+      <label class="switch" for="themeToggle">
+        <input type="checkbox" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Premium Car Brokerage</p>
+        <h1>Luxury vehicles curated with precision and care.</h1>
+        <p>Discover a handpicked collection of elite vehicles, expert sourcing, and personalized service designed for discerning buyers.</p>
+        <div class="hero-highlights">
+          <span>Exclusive sourcing</span>
+          <span>Verified luxury</span>
+          <span>Concierge delivery</span>
         </div>
-    </header>
-    <main>
-        <section id="home" class="hero">
-            <img src="images/logo.png" alt="KOLITON AUTOS logo" class="hero-logo">
-            <h1>Luxury Vehicles, Curated for You</h1>
-            <p>Discover the finest selection of pre-owned exotic cars.</p>
-            <a href="inventory.html" class="btn">Browse Inventory</a>
-            <!-- animated car strip -->
-            <div class="car-strip">
-                <img src="images/WhatsApp Image 2026-02-16 at 6.44.05 AM.jpeg" alt="Luxury car" class="car-slide">
-                <img src="images/WhatsApp Image 2026-02-16 at 6.44.06 AM (1).jpeg" alt="Luxury car" class="car-slide">
-                <img src="images/WhatsApp Image 2026-02-16 at 6.44.09 AM.jpeg" alt="Luxury car" class="car-slide">
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <p>&copy; 2026 KOLITON AUTOS Ltd. All rights reserved.</p>
-    </footer>
-
-    <script src="js/main.js"></script>
+        <div class="hero-actions">
+          <a href="inventory.html" class="btn">Browse Inventory</a>
+          <a href="contact.html" class="btn btn-secondary">Book a Consultation</a>
+        </div>
+        <div class="hero-stats">
+          <article class="hero-stat">
+            <strong>15+</strong>
+            <p>Years of elite brokerage</p>
+          </article>
+          <article class="hero-stat">
+            <strong>90%</strong>
+            <p>Client retention rate</p>
+          </article>
+          <article class="hero-stat">
+            <strong>24/7</strong>
+            <p>White-glove support</p>
+          </article>
+        </div>
+      </div>
+      <div class="hero-media">
+        <div class="car-slideshow" id="heroSlideshow">
+          <img src="images/WhatsApp Image 2026-02-16 at 6.44.05 AM.jpeg" alt="Luxury vehicle showcase" class="car-slide active">
+          <img src="images/WhatsApp Image 2026-02-16 at 6.44.06 AM (1).jpeg" alt="Luxury vehicle showcase" class="car-slide">
+          <img src="images/WhatsApp Image 2026-02-16 at 6.44.09 AM.jpeg" alt="Luxury vehicle showcase" class="car-slide">
+          <img src="images/WhatsApp Image 2026-02-16 at 6.44.14 AM.jpeg" alt="Luxury vehicle showcase" class="car-slide">
+        </div>
+      </div>
+    </section>
+    <section class="section-heading">
+      <h2>Why Choose KOLITON AUTOS</h2>
+      <p>We simplify premium vehicle acquisition by combining careful sourcing, trusted inspection, and concierge-level support from first contact to delivery.</p>
+    </section>
+    <section class="feature-grid">
+      <div class="feature-card">
+        <h3>Bespoke Vehicle Sourcing</h3>
+        <p>We search the market for rare, high-end automobiles that match your personal style and performance expectations.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Inspection & Assurance</h3>
+        <p>Every vehicle is evaluated for condition, history and authenticity so you can buy with confidence.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Concierge Delivery</h3>
+        <p>Enjoy a premium handover experience backed by professional logistics and dedicated aftercare.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 KOLITON AUTOS Ltd. All rights reserved.</p>
+  </footer>
+  <script src="js/main.js"></script>
 </body>
 </html>
